@@ -1,24 +1,58 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Ionicons } from '@expo/vector-icons';
+import { Link, Slot } from "expo-router";
+import React from "react";
+import { SafeAreaView, StyleSheet, Text, View } from "react-native";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const Layout = () => {
+  return (
+    <SafeAreaView style={styles.container}>
+      <Slot />
 
-export const unstable_settings = {
-  anchor: '(tabs)',
+      {/* Custom Bottom Status Bar with Icons */}
+      <View style={styles.bottomStatusBar}>
+        {/* Home Icon */}
+        <Link href="/home" style={styles.iconButton}>
+          <Ionicons name="home-outline" size={28} color="white" />
+          <Text style={styles.iconText}>Home</Text>
+        </Link>
+
+        {/* Profile Icon */}
+        <Link href="/profile" style={styles.iconButton}>
+          <Ionicons name="person-outline" size={28} color="white" />
+          <Text style={styles.iconText}>Profile</Text>
+        </Link>
+
+        {/* User Icon */}
+        <Link href="/user" style={styles.iconButton}>
+          <Ionicons name="person-circle-outline" size={28} color="white" />
+          <Text style={styles.iconText}>User</Text>
+        </Link>
+      </View>
+    </SafeAreaView>
+  );
 };
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+export default Layout;
 
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
-}
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+  },
+  bottomStatusBar: {
+    height: 80,
+    backgroundColor: "#000",
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center",
+  },
+  iconButton: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  iconText: {
+    color: "#fff",
+    fontSize: 12,
+    marginTop: 2,
+  },
+});
